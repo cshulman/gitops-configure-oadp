@@ -1,0 +1,8 @@
+# Failover: DPA + BackupSchedule paused (from base) + Restore with the managed clusters
+# Once the Restore is Finished & the spokes are Available, switch to overlays/active-hub to unpause the BackupSchedule
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: open-cluster-management-backup
+resources:
+  - ../../base
+  - restore-activate.yaml

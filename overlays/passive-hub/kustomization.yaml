@@ -1,0 +1,7 @@
+# Passive hub: DPA + BackupSchedule paused (from base) + passive sync Restore
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: open-cluster-management-backup
+resources:
+  - ../../base
+  - restore-passive-sync.yaml

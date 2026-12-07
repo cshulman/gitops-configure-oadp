@@ -1,0 +1,16 @@
+# Active hub: DPA + BackupSchedule unpaused (writes backups). No Restore
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: open-cluster-management-backup
+resources:
+  - ../../base
+patches:
+  - target:
+      group: cluster.open-cluster-management.io
+      version: v1beta1
+      kind: BackupSchedule
+      name: schedule-acm
+    patch: |-
+      - op: replace
+        path: /spec/paused
+        value: false

@@ -1,0 +1,18 @@
+# Every hub has the BackupSchedule. It's paused here, so a hub only writes backups when its
+# overlay (overlays/active-hub) unpauses it. Paused = ACM deletes the Velero schedules, no backups.
+# ACM only allows a Restore (passive sync or activation) while every BackupSchedule is Paused.
+apiVersion: cluster.open-cluster-management.io/v1beta1
+kind: BackupSchedule
+metadata:
+  name: schedule-acm
+  namespace: open-cluster-management-backup
+  annotations:
+    # After the DPA, before the Restore (wave 2)
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  # Every 10 minutes for the demo, use something like "0 */2 * * *" for real hubs
+  veleroSchedule: "*/10 * * * *"
+  veleroTtl: 120h
+  paused: true
+  # Only needed for clusters imported manually (not created by Hive), so the new hub can re-import them
+  # useManagedServiceAccount: true
